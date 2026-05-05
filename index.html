@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catálogo Oficial OUTFIT STORE – Peças 100% Originais" />
+  <title> Catálogo Oficial</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0a0a0a;
+      --dark:     #111111;
+      --card-bg:  #181818;
+      --border:   #2a2a2a;
+      --white:    #ffffff;
+      --grey:     #aaaaaa;
+      --cyan:     #00d4ff;
+      --red:      #ff1a1a;
+      --yellow:   #ffe600;
+      --accent:   #00d4ff;
+      --accent2:  #ff1a1a;
+      --radius:   12px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: var(--dark);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(0,212,255,0.35));
+    }
+
+    .brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: 3px;
+      color: var(--white);
+      line-height: 1;
+      text-shadow:
+        2px 2px 0 var(--red),
+        -2px -2px 0 var(--cyan);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-ig:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(253,29,29,0.45);
+    }
+
+    .btn-ig svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ===== BANNER ===== */
+    .banner {
+      background: linear-gradient(135deg, var(--dark) 0%, #0d0d0d 50%, #0a0a12 100%);
+      border-bottom: 1px solid var(--border);
+      padding: clamp(40px, 8vw, 80px) 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(0,212,255,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(255,26,26,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .banner-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+
+    .banner-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--black);
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .banner-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 8vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .banner-title span {
+      display: block;
+      color: var(--accent);
+      text-shadow: 0 0 30px rgba(0,212,255,0.5);
+    }
+
+    .banner-sub {
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      color: var(--grey);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== NAV CATEGORIES ===== */
+    .nav-wrap {
+      background: var(--dark);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 85px;
+      z-index: 90;
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 20px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--grey);
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--white);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-btn .count {
+      background: var(--border);
+      color: var(--grey);
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .nav-btn.active .count {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main { max-width: 1400px; margin: 0 auto; padding: 0 20px 60px; }
+
+    /* ===== SECTION ===== */
+    .section {
+      padding-top: 60px;
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-title-wrap {
+      display: block; /* Ensures proper layout */
+    }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      color: var(--grey);
+      font-weight: 500;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 3px; /* Mais espesso para destaque */
+      background: var(--accent); /* Cor azul sólida */
+      margin-bottom: 32px;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.5); /* Efeito neon azul */
+    }
+
+    /* ===== PRODUCT GRID ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+
+    /* ===== PRODUCT CARD ===== */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 40px rgba(0,212,255,0.15);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+      display: block;
+    }
+
+    .card:hover .card-img { transform: scale(1.07); }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card:hover .card-overlay { opacity: 1; }
+
+    .card-zoom-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.15);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: var(--transition);
+    }
+
+    .card:hover .card-zoom-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .card-zoom-icon svg { width: 18px; height: 18px; color: white; }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .card-name {
+      display: none !important;
+    }
+
+    .btn-card-ig {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent) !important;
+      border: none;
+      color: var(--black) !important;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+    }
+
+    .btn-card-ig:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+      filter: brightness(1.1);
+    }
+
+    .btn-card-ig svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+    /* ===== LIGHTBOX / MODAL ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lb-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .lb-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      max-width: 90vw;
+      max-height: 90vh;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .lightbox.open .lb-content { transform: scale(1); }
+
+    .lb-img {
+      max-width: min(600px, 85vw);
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(0,212,255,0.2);
+      display: block;
+    }
+
+    .lb-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .lb-name {
+      display: none !important;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.1);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 2;
+    }
+
+    .lb-close:hover { background: var(--accent2); border-color: var(--accent2); }
+    .lb-close svg { width: 20px; height: 20px; color: white; }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.08);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 2;
+    }
+
+    .lb-nav:hover { background: var(--accent); border-color: var(--accent); }
+    .lb-nav svg { width: 22px; height: 22px; color: white; }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    @media (max-width: 600px) {
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-inner { max-width: 600px; margin: 0 auto; }
+
+    .footer-logo {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 10px rgba(0,212,255,0.3));
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 4px;
+      color: var(--white);
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 0 var(--red), -2px -2px 0 var(--cyan);
+    }
+
+    .footer-text {
+      font-size: 0.82rem;
+      color: var(--grey);
+      margin-bottom: 20px;
+    }
+
+    .lb-btn-ig {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent) !important;
+      color: var(--black) !important;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .lb-btn-ig:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+      filter: brightness(1.1);
+    }
+
+    .footer-copy {
+      margin-top: 28px;
+      font-size: 0.72rem;
+      color: #555;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: var(--transition);
+      z-index: 200;
+      border: none;
+      box-shadow: 0 4px 16px rgba(0,212,255,0.4);
+    }
+
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--white); }
+    .back-top svg { width: 20px; height: 20px; color: var(--black); }
+
+    /* ===== LOADING SKELETON ===== */
+    .skeleton {
+      background: linear-gradient(90deg, #1a1a1a 25%, #252525 50%, #1a1a1a 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ===== GLITCH ANIMATION ===== */
+    @keyframes glitch {
+      0%, 90%, 100% { text-shadow: 2px 2px 0 var(--red), -2px -2px 0 var(--cyan); }
+      92% { text-shadow: -3px 2px 0 var(--cyan), 3px -2px 0 var(--red); }
+      94% { text-shadow: 3px -2px 0 var(--red), -3px 2px 0 var(--cyan); }
+      96% { text-shadow: 2px 2px 0 var(--red), -2px -2px 0 var(--cyan); }
+    }
+
+    .brand-name { animation: glitch 4s infinite; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .header-inner { justify-content: space-between; }
+      .nav-btn { padding: 14px 14px; font-size: 0.72rem; }
+      .section { padding-top: 48px; }
+    }
+
+    @media (max-width: 480px) {
+      .logo-img { height: 38px; }
+      .btn-ig { padding: 9px 14px; font-size: 0.78rem; }
+      .card-body { padding: 10px 10px 12px; }
+      .card-name { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo-wrap">
+        <img src="logo.png" alt="OUTFIT STORE" class="logo-img" />
+        <span class="brand-name">OUTFIT STORE</span>
+      </a>
+      <div class="header-actions">
+        <a href="https://instagram.com/outfitstore.rj" target="_blank" rel="noopener" class="btn-ig">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Ver no Instagram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner-inner">
+      <div class="banner-tag">Novidades da Semana</div>
+      <h1 class="banner-title">
+        Catálogo Oficial
+        <span>OUTFIT STORE</span>
+      </h1>
+      <p class="banner-sub">Todas as peças da loja são originais · Streetwear Premium</p>
+    </div>
+  </section>
+
+  <!-- NAV CATEGORIES -->
+  <nav class="nav-wrap" id="nav-categories">
+    <div class="nav-inner" id="nav-list">
+      <!-- Gerado via JS -->
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="main-content">
+    <!-- Gerado via JS -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <img src="logo.png" alt="OUTFIT STORE" class="footer-logo" />
+      <div class="footer-brand">OUTFIT STORE</div>
+      <p class="footer-text">Peças 100% Originais · Catálogo Oficial</p>
+      <a href="https://instagram.com/outfitstore.rj" target="_blank" rel="noopener" class="footer-ig">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @outfitstore.rj
+      </a>
+      <p class="footer-copy">© 2025 OUTFIT STORE · Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="back-top" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-backdrop" id="lb-backdrop"></div>
+    <button class="lb-close" id="lb-close" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Próximo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+    <div class="lb-content">
+      <img src="" alt="" class="lb-img" id="lb-img" />
+      <div class="lb-footer">
+        <span class="lb-name" id="lb-name"></span>
+        <a href="https://instagram.com/outfitstore.rj" target="_blank" rel="noopener" class="lb-btn-ig">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Ver no Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== CATALOG DATA =====
+    const INSTAGRAM = 'https://instagram.com/outfitstore.rj';
+
+    const CATALOG = [
+      {
+        id: 'tenis',
+        label: 'Tênis',
+        folder: 'tenis',
+        images: ["chinelo nike branco.jpg","chinelo nike preto.jpg","chinelo rosa nike.jpg","chinelo rosa.jpg","chinelo.jpg","chinelo2.jpg","chinelos.jpg","tenis branco.jpg","tenis dourado1.jpg","tenis dourado2.jpg","tenis jordan3 preto.jpg","tenis nike azul e preto.jpg","tenis nike branco 2.jpg","tenis nike branco.jpg","tenis nike cadarco vermelho.jpg","tenis nike corrida branco.jpg","tenis nike corrida2.jpg","tenis nike jordan.jpg","tenis nike preto e branco.jpg","tenis nike preto.jpg","tenis nike verde1.jpg","tenis nike.jpg","tenis nilbalace.jpg","tenis nilbalace2.jpg","tenis nilbalace3.jpg","tenis preto lado.jpg","tenis preto1.jpg","tenis.jpg","tenis1.jpg"]
+      },
+      {
+        id: 'conjuntos',
+        label: 'Conjuntos',
+        folder: 'conjuntos',
+        images: ["conjunt moleton1.jpg","conjunto 17.jpg","conjunto 4.jpg","conjunto 6.jpg","conjunto anjo2.jpg","conjunto azul.jpg","conjunto azul2.jpg","conjunto blusa e calca bone e tenis.jpg","conjunto branco.jpg","conjunto bulls 1.jpg","conjunto bulls 2.jpg","conjunto bulls verso.jpg","conjunto camisa de basquete.jpg","conjunto camisa e chinelo.jpg","conjunto camisa supreme.jpg","conjunto caveira e tenis.jpg","conjunto cravejado.jpg","conjunto da bermuda cinza e camisa preta.jpg","conjunto essential 2.jpg","conjunto essentials cinza.jpg","conjunto essentials.jpg","conjunto frente preto1.jpg","conjunto moletom.jpg","conjunto nike corrida.jpg","conjunto nike2.jpg","conjunto nilbalace.jpg","conjunto preto camisa diferente.jpg","conjunto preto e tenis nike branco.jpg","conjunto preto todo.jpg","conjunto regata e bermuda.jpg","conjunto regata e short marrom.jpg","conjunto supreme.jpg","conjunto tenis nike.jpg","conjunto vermeho verso.jpg","conjunto vermelho e tenis.jpg","conjunto verso.jpg","conjunto.jpg","conjunto1.jpg","conjunto10.jpg","conjunto12.jpg","conjunto14.jpg","conjunto15.jpg","conjunto16.jpg","conjunto17.jpg","conjunto18.jpg","conjunto19.jpg","conjunto2.jpg","conjunto3.jpg","conjunto4.jpg","conjunto5.jpg","conjunto6.jpg","conjunto7.jpg","conjunto8.jpg","conjunto9.jpg","conjuntoessentials.jpg","conjuntos 6.jpg","conjuntos 8.jpg","conjuntos1.jpg","conjuntos12.jpg","conjuntos18.jpg","conjuntos4.jpg","conjuto 5.jpg"]
+      },
+      {
+        id: 'camisas',
+        label: 'Camisas',
+        folder: 'camisas',
+        images: ["blusa de frio moleton.jpg","blusa de frio.jpg","blusa frente.jpg","blusa verso.jpg","blusa verso2.jpg","blusa.jpg","blusa1.jpg","blusa2.jpg","blusa3.jpg","blusas.jpg","camis anjo.jpg","camisa 14.jpg","camisa 2.jpg","camisa balenciaga.jpg","camisa basquete.jpg","camisa branca.jpg","camisa branca2.jpg","camisa de time.jpg","camisa e bone.jpg","camisa frente cruz.jpg","camisa frente preta.jpg","camisa frente preta2.jpg","camisa frente.jpg","camisa frente2.jpg","camisa preta.jpg","camisa preta1.jpg","camisa preta2.jpg","camisa supreme.jpg","camisa verso branca.jpg","camisa verso preta1.jpg","camisa verso.jpg","camisa verso2.jpg","camisa.jpg","camisa0.jpg","camisa1.jpg","camisa13.jpg","camisa2.jpg","camisa3.jpg","camisa4.jpg","camisaexercito.jpg","camisas 2.jpg","camisas 3.jpg","camisas 4.jpg","camisas V.jpg","camisas de nego.jpg","camisas regatas.jpg","camisas regatas1.jpg","camisas supreme 1.jpg","camisas.jpg","camisas1.jpg","camisas3.jpg","camisas4.jpg","camisas5.jpg","camisas8.jpg","regata 4.jpg","regata c.jpg","regata.jpg","regata2.jpg","regata3.jpg"]
+      },
+      {
+        id: 'bermudas',
+        label: 'Bermudas',
+        folder: 'bermudas',
+        images: ["bermuda 0.jpg","bermuda 10.jpg","bermuda 3.jpg","bermuda 4.jpg","bermuda 6.jpg","bermuda 7.jpg","bermuda 9.jpg","bermuda branca.jpg","bermuda cinza.jpg","bermuda exercito.jpg","bermuda flor preta.jpg","bermuda flor.jpg","bermuda jeans1.jpg","bermuda jenas.jpg","bermuda moletom.jpg","bermuda preta azas.jpg","bermuda preta.jpg","bermuda vermelha.jpg","bermuda vermelha1.jpg","bermuda verso.jpg","bermuda verso2.jpg","bermuda.jpg","bermuda1.jpg","bermuda10.jpg","bermuda11.jpg","bermuda12.jpg","bermuda13.jpg","bermuda2.jpg","bermuda4.jpg","bermuda5.jpg","bermuda8.jpg","bermuda9.jpg","bermudas 1.jpg","bermudas 2.jpg","bermudas 4.jpg","bermudas 7.jpg","bermudas 8.jpg","bermudas preta e marrom.jpg","bermudas3.jpg","bermudas5.jpg","bermudas6.jpg","bermudas7.jpg","beruda verso.jpg"]
+      },
+      {
+        id: 'bones',
+        label: 'Bonés',
+        folder: 'bones',
+        images: ["bone time1.jpg","bone.jpg","bone1.jpg","bone preto1.jpg","bone supreme azul.jpg","bone supreme branco.jpg","bone supreme preto.jpg","bone supreme preto1.jpg","bone supreme.jpg","bone supreme1.jpg","bone.jpg","bone1.jpg","bone3.jpg","bone4.jpg","bone6.jpg","bones 4.jpg","bones.jpg","bones1.jpg","bones3.jpg"]
+      },
+      {
+        id: 'calcas',
+        label: 'Calças',
+        folder: 'calcas',
+        images: ["calca 5.jpg","calca couro preta1.jpg","calca frente preta.jpg","calca frente.jpg","calca.jpg","calca1.jpg","calca2.jpg","calca3 branca.jpg","calca4 verso.jpg"]
+      }
+    ];
+
+    // ===== HELPERS =====
+    function formatName(filename) {
+      let name = filename.replace(/\.[^.]+$/, '');
+      name = name.replace(/[-_]/g, ' ');
+      return name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    }
+
+    function igSVG(size = 14) {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" width="${size}" height="${size}"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`;
+    }
+
+    // ===== BUILD NAV =====
+    function buildNav() {
+      const nav = document.getElementById('nav-list');
+      CATALOG.forEach((cat, i) => {
+        const btn = document.createElement('a');
+        btn.className = 'nav-btn' + (i === 0 ? ' active' : '');
+        btn.href = '#section-' + cat.id;
+        btn.dataset.id = cat.id;
+        btn.innerHTML = `${cat.label} <span class="count">${cat.images.length}</span>`;
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+        nav.appendChild(btn);
+      });
+    }
+
+    // ===== BUILD SECTIONS =====
+    function buildSections() {
+      const main = document.getElementById('main-content');
+      CATALOG.forEach(cat => {
+        const section = document.createElement('section');
+        section.className = 'section';
+        section.id = 'section-' + cat.id;
+
+        section.innerHTML = `
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <div class="section-eyebrow">Coleção</div>
+              <h2 class="section-title">${cat.label}</h2>
+            </div>
+            <span class="section-count">${cat.images.length} peças</span>
+          </div>
+          <div class="section-divider"></div>
+          <div class="grid" id="grid-${cat.id}"></div>
+        `;
+
+        main.appendChild(section);
+
+        const grid = section.querySelector(`#grid-${cat.id}`);
+        cat.images.forEach((img, idx) => {
+          const src = `${cat.folder}/${encodeURIComponent(img)}`;
+          const name = formatName(img);
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="card-img-wrap">
+              <img
+                class="card-img"
+                src="${src}"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="card-overlay"></div>
+              <div class="card-zoom-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-body">
+              <a href="${INSTAGRAM}" target="_blank" rel="noopener" class="btn-card-ig">
+                ${igSVG(14)} Ver no Instagram
+              </a>
+            </div>
+          `;
+          card.querySelector('.card-img-wrap').addEventListener('click', () => {
+            openLightbox(cat.id, idx);
+          });
+          card.querySelector('.btn-card-ig').addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+          grid.appendChild(card);
+        });
+      });
+    }
+
+    // ===== LIGHTBOX =====
+    let lbCatId = null;
+    let lbIdx = 0;
+
+    function openLightbox(catId, idx) {
+      lbCatId = catId;
+      lbIdx = idx;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightbox() {
+      const cat = CATALOG.find(c => c.id === lbCatId);
+      if (!cat) return;
+      const img = cat.images[lbIdx];
+      const src = `${cat.folder}/${encodeURIComponent(img)}`;
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-img').alt = "";
+      document.getElementById('lb-name').textContent = "";
+    }
+
+    function lbNavigate(dir) {
+      const cat = CATALOG.find(c => c.id === lbCatId);
+      if (!cat) return;
+      lbIdx = (lbIdx + dir + cat.images.length) % cat.images.length;
+      updateLightbox();
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-backdrop').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => lbNavigate(-1));
+    document.getElementById('lb-next').addEventListener('click', () => lbNavigate(1));
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') lbNavigate(-1);
+      if (e.key === 'ArrowRight') lbNavigate(1);
+    });
+
+    // Touch swipe for lightbox
+    let touchStartX = 0;
+    document.getElementById('lightbox').addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    document.getElementById('lightbox').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) lbNavigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // ===== BACK TO TOP =====
+    const backTop = document.getElementById('back-top');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ===== ACTIVE NAV ON SCROLL =====
+    function updateActiveNav() {
+      const sections = document.querySelectorAll('.section');
+      const navBtns = document.querySelectorAll('.nav-btn');
+      let current = '';
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 160) current = sec.id.replace('section-', '');
+      });
+      navBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === current);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    // ===== INIT =====
+    buildNav();
+    buildSections();
+  </script>
+</body>
+</html>
